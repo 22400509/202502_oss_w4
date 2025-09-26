@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timer</title>
+    <style>
+        p {
+            display: inline-block;
+            background-color: yellow;
+            padding: 30px 150px;
+            text-align: center;
+            color: red;
+        }
+
+        div {
+            text-align: center;
+        }
+
+        button {
+            background-color: blue;
+            color: #ffffff;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <p id="time">0</p>
+        <br>
+        <button id='set'>시작</button>
+        <button id='clear'>중지</button>
+    </div>
+</body>
+
+</html>
+<script>
+    var set = document.getElementById('set');
+    var clear = document.getElementById('clear');
+    var time = document.getElementById('time');
+
+
+    /*타이머가 있으려면
+    안에 숫자가 바뀌어야 하니까 그에 따른 변수를 넣어줘야 한데이*/
+
+    var second = 0;
+    var timeId = null;
+
+    function timeIsGoing() {
+        second++;
+        time.textContent = second;
+    }
+
+
+    set.addEventListener('click', function () {
+
+        timeId = setInterval(timeIsGoing, 1000);
+        /*시작시 초기화*/
+        second = 0;
+        time.textContent = second;
+    });
+
+    /*중지를 어떻게 시키농,,,*/
+    
+    clear.addEventListener('click', function () {
+        clearInterval(timeId);
+        timeId = null;
+        /*중지시 초기화*/
+        // second = 0;
+        // time.textContent = second;
+    })
+
+
+</script>

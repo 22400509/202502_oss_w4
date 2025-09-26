@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 전체 프로젝트 모음</title>
+    <style>
+        body {
+            font-family: 'Malgun Gothic', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+            color: #0056b3;
+        }
+        a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .project-section, .data-section {
+            margin-bottom: 40px;
+        }
+        .project-list li {
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>📁 나의 전체 프로젝트 파일 목록</h1>
+
+        <div class="project-section">
+            <h2>💻 웹 프로젝트 및 실습</h2>
+            <ul class="project-list">
+                <li>
+                    <strong><a href="js_ajax.html" target="_blank">🍎 사과 관리 시스템 (AJAX CRUD)</a></strong>
+                    <p>GET, POST, PUT, DELETE 기능이 구현된 핵심 프로젝트입니다.</p>
+                </li>
+                <li>
+                    <strong><a href="timer.html" target="_blank">⏱️ 타이머 실습</a></strong>
+                    <p>setInterval과 clearInterval을 사용한 기본 타이머입니다.</p>
+                </li>
+                 <li>
+                    <strong><a href="fetchPrac.html" target="_blank">🌐 Fetch API 실습</a></strong>
+                    <p>외부 API(jsonplaceholder)에서 사용자 정보를 불러오는 실습입니다.</p>
+                </li>
+                <li>
+                    <strong><a href="bomPrac.html" target="_blank">🙋‍♂️ BOM 실습 (첫 방문 환영)</a></strong>
+                    <p>localStorage를 이용해 사용자의 첫 방문 여부를 확인하는 실습입니다.</p>
+                </li>
+            </ul>
+        </div>
+
+        <div class="data-section">
+            <h2>📄 프로젝트 데이터 파일</h2>
+            <p>사과 관리 시스템에서 사용하는 데이터가 담긴 JSON 파일입니다.</p>
+            <p><strong><a href="data.json" target="_blank">➡️ data.json 파일 보기</a></strong></p>
+        </div>
+    </div>
+
+</body>
+</html>

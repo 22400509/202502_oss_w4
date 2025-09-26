@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>
+    나의 첫 BOM 실습
+    </h1>
+</body>
+</html>
+<script>
+    /*
+    만약 방문한 기록이 있을 경우 key값은 true로 
+    */
+    console.log("현재페이지경로", location.pathname);
+    window.onload = function(){
+        if(!localStorage.getItem('hasVisited')){
+        alert("환영합니다! 처음 방문해주셨네요 😊");
+        localStorage.setItem('hasVisited', "true");
+        }
+    }
+    console.log("현재페이지경로")
+</script>

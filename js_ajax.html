@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAX JSON</title>
+
+    <style>
+        body {
+            text-align: center;
+            background-color: rgb(249, 230, 205);
+            padding: 50px; 
+        }
+
+        h1 {
+            background-color: rgb(229, 144, 144);
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        #userlist {
+            max-width: 300px;
+            list-style: none;
+            margin: 0 auto;
+            background-color: #ecffce;
+            border: 1px solid;
+            border-radius: 6px;
+            border-color: #ccc;
+            padding: 15px 20px;
+            margin-bottom: 16px;
+            margin-top: 16px;
+        }
+
+        #userlist li::before {
+            content: "-  "
+        }
+
+        div[name="put"], div[name="delete"], div[name="post"] {
+            background-color: #ecffce;
+            padding: 20px;
+            border: 1px solid #d1e3ff;
+            border-radius: 8px;
+            margin-top: 15px;
+            max-width: 300px;
+            margin: 0 auto;
+            margin-bottom: 16px;
+            margin-top: 16px;
+        }
+
+
+        button {
+            background-color: rgb(229, 144, 144);
+            margin-top: 10px;
+        }
+
+        input {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <h1>🍎전국 사과 관리 시스템🍎</h1>
+        <div name="get">
+            <button id="getID">GET</button>
+            <ul id="userlist"></ul>
+        </div>
+        <div name="post">
+            <div>id: </div><input type="text" id="id" placeholder="id를 입력하세요"></input>
+            <div>사과이름 </div><input type="text" id="name" placeholder="이름을 입력하세요"></input>
+            <div>수확일자: </div><input type="text" id="picked" placeholder="수확일자를 입력하세요"></input>
+            <div>APC: </div><input type="text" id="APC" placeholder="APC를 입력하세요"></input>
+            <br>
+            <br>
+            <button id="postID">POST</button>
+        </div>
+        <div name="put">
+            <div>수정할 ID: </div><input type="text" id="putid" placeholder="수정할 항목을 선택하세요"></input>
+            <div>수정할 사과이름: </div><input type="text" id="putname" placeholder="새로운 이름"></input>
+            <div>수정할 수확일자: </div><input type="text" id="putpicked" placeholder="새로운 수확일자"></input>
+            <div>수정할 APC: </div><input type="text" id="putAPC" placeholder="새로운 APC"></input>
+            <br>
+            <br>
+            <button id="putBtn">PUT</button>
+        </div>
+        <div name="delete">
+            <div>삭제할 ID: </div><input type="text" id="delid" placeholder="삭제할 ID를 입력하세요"></input>
+            <br>
+            <br>
+            <button id="delID">DELETE</button>
+        </div>
+    </div>
+</body>
+
+</html>
+<script>
+    document.getElementById('getID').addEventListener('click', () => {
+        fetch('http://localhost:3001/students')
+            .then(response => response.json())
+            .then(data => {
+                const userlist = document.getElementById('userlist');
+                userlist.innerHTML = "";
+                data.forEach(user => {
+                    const li = document.createElement("li");
+                    li.textContent = `${user.id} / ${user.name}  /  ${user.picked} / ${user.APC}`; /*백틱으로 해야함 '`'*/
+                    userlist.appendChild(li);
+
+                    const editButton = document.createElement("button");
+                    editButton.textContent = "수정하기";
+                    editButton.style.marginLeft = "10px";
+
+                    editButton.addEventListener('click', () => {
+                        editInfo(user);
+                    });
+
+                    li.appendChild(editButton);
+                    userlist.appendChild(li);
+                });
+            })
+            .catch(error => console.error("에러 발생:", error));
+    });
+
+    function editInfo(user) {
+        const id = document.getElementById('putid').value = user.id;
+        const name = document.getElementById('putname').value = user.name;
+        const picked = document.getElementById('putpicked').value = user.picked;
+        const APC = document.getElementById('putAPC').value = user.APC;
+    }
+
+    document.getElementById('putBtn').addEventListener('click', () => {
+        const id = document.getElementById('putid').value;
+        const name = document.getElementById('putname').value;
+        const picked = document.getElementById('putpicked').value;
+        const APC = document.getElementById('putAPC').value;
+
+        if (!id) {
+            alert("빈칸을 확인하세요");
+            return;
+        }
+
+        const appleFarmData = { name, picked, APC };
+
+        fetch(`http://localhost:3001/students/${id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(appleFarmData)
+        })
+            .then(response => {
+                if (response.ok) {
+                    alert(`ID [${id}] 항목이 성공적으로 수정되었습니다.`);
+                    document.getElementById('getID').click(); // 목록 새로고침
+                } else {
+                    alert("수정에 실패했습니다.");
+                }
+            })
+            .catch(error => console.error("PUT 에러:", error));
+    });
+
+    document.getElementById('postID').addEventListener('click', () => {
+        const id = document.getElementById('id').value;
+        const name = document.getElementById('name').value;
+        const picked = document.getElementById('picked').value;
+        const APC = document.getElementById('APC').value;
+        const farm = { id, name, picked, APC };
+
+        /*빈칸이면 리턴시키기*/
+        if (id === "" || name === "" || picked === "" || APC === "") {
+            alert("빈칸을 확인하세요");
+            return;
+        }
+
+        fetch('http://localhost:3001/students', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(farm)
+        })
+            .then(response => response.json())
+            .then(data => {
+                alert('POST 완료');
+            })
+            .catch(error => console.error("에러 발생:", error));
+    });
+
+    document.getElementById('delID').addEventListener('click', () => {
+        const delid = document.getElementById('delid').value;
+
+        /*error방지*/
+        if (delid === "") {
+            alert("삭제할 ID를 입력하세요");
+            return;
+        }
+
+        fetch(`http://localhost:3001/students/${delid}`, {
+            method: 'DELETE',
+        })
+            .then(response => {
+                if (response.ok) {
+                    alert('DELETE 완료');
+                }
+                else {
+                    alert('삭제할 name이 없습니다');
+                }
+            })
+            .catch(error => console.error("에러 발생:", error));
+    });
+</script>
